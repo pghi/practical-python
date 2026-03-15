@@ -91,6 +91,24 @@ Usage example.
 
 The new method takes the place of the old one. The other methods are unaffected. It's tremendous.
 
+### The `@override` decorator
+
+When you redefine a method, you can mark it with `@override` (Python 3.12+)
+to make your intent explicit.  If you accidentally misspell the method name,
+type checkers will catch the mistake.
+
+```python
+from typing import override
+
+class MyStock(Stock):
+    @override
+    def cost(self):
+        return 1.25 * self.shares * self.price
+```
+
+This is optional but useful for catching typos when overriding methods,
+especially in larger codebases.
+
 ## Overriding
 
 Sometimes a class extends an existing method, but it wants to use the
@@ -111,12 +129,6 @@ class MyStock(Stock):
 ```
 
 Use `super()` to call the previous version.
-
-*Caution: In Python 2, the syntax was more verbose.*
-
-```python
-actual_cost = super(MyStock, self).cost()
-```
 
 ### `__init__` and inheritance
 
@@ -244,10 +256,10 @@ def print_report(reportdata):
     Print a nicely formatted table from a list of (name, shares, price, change) tuples.
     '''
     headers = ('Name','Shares','Price','Change')
-    print('%10s %10s %10s %10s' % headers)
+    print(f'{headers[0]:>10s} {headers[1]:>10s} {headers[2]:>10s} {headers[3]:>10s}')
     print(('-'*10 + ' ')*len(headers))
-    for row in reportdata:
-        print('%10s %10d %10.2f %10.2f' % row)
+    for name, shares, price, change in reportdata:
+        print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')
 ```
 
 When you run your report program, you should be getting output like this:
@@ -504,7 +516,7 @@ behavior is sometimes referred to as "polymorphism."
 One potential problem is figuring out how to allow a user to pick out
 the formatter that they want.  Direct use of the class names such as
 `TextTableFormatter` is often annoying.  Thus, you might consider some
-simplified approach.  Perhaps you embed an `if-`statement into the
+simplified approach.  Perhaps you embed a `match` statement into the
 code like this:
 
 ```python
@@ -520,19 +532,21 @@ def portfolio_report(portfoliofile, pricefile, fmt='txt'):
     report = make_report_data(portfolio, prices)
 
     # Print it out
-    if fmt == 'txt':
-        formatter = tableformat.TextTableFormatter()
-    elif fmt == 'csv':
-        formatter = tableformat.CSVTableFormatter()
-    elif fmt == 'html':
-        formatter = tableformat.HTMLTableFormatter()
-    else:
-        raise RuntimeError(f'Unknown format {fmt}')
+    match fmt:
+        case 'txt':
+            formatter = tableformat.TextTableFormatter()
+        case 'csv':
+            formatter = tableformat.CSVTableFormatter()
+        case 'html':
+            formatter = tableformat.HTMLTableFormatter()
+        case _:
+            raise RuntimeError(f'Unknown format {fmt}')
     print_report(report, formatter)
 ```
 
 In this code, the user specifies a simplified name such as `'txt'` or
-`'csv'` to pick a format.  However, is putting a big `if`-statement in
+`'csv'` to pick a format.  The `match` statement is a clean way to
+dispatch on the format name. However, is putting this logic in
 the `portfolio_report()` function like that the best idea?  It might
 be better to move that code to a general purpose function somewhere
 else.

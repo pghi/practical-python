@@ -196,6 +196,15 @@ The hints do nothing operationally. They are purely informational.
 However, they may be used by IDEs, code checkers, and other tools
 to do more.
 
+For optional values, use the `X | None` syntax:
+
+```python
+def parse_csv(filename: str, select: list | None = None) -> list:
+    ...
+```
+
+This replaces the older `Optional[X]` style from the `typing` module.
+
 ## Exercises
 
 In section 2, you wrote a program called `report.py` that printed out

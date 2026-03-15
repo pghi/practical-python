@@ -14,8 +14,8 @@ from a command shell.
 
 ```bash
 python3
-Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
-[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
+Python 3.12.0 (main, Oct  2 2023, 00:00:00)
+[GCC 13.2.1] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
@@ -24,6 +24,11 @@ Expert programmers usually have no problem using the interpreter in
 this way, but it's not so user-friendly for beginners.  You may be using
 an environment that provides a different interface to Python.  That's fine,
 but learning how to run Python terminal is still a useful skill to know.
+
+*Note: If you are using Python 3.13 or newer, the interactive
+interpreter has been significantly improved with multi-line editing,
+syntax highlighting, and better history support.  You can also type
+`exit` or `quit` without parentheses to leave the interpreter.*
 
 ### Interactive Mode
 
@@ -105,11 +110,11 @@ Or from the Windows shell:
 C:\SomeFolder>hello.py
 hello world
 
-C:\SomeFolder>c:\python36\python hello.py
+C:\SomeFolder>python hello.py
 hello world
 ```
 
-Note: On Windows, you may need to specify a full path to the Python interpreter such as `c:\python36\python`.
+Note: On Windows, you may need to specify a full path to the Python interpreter.
 However, if Python is installed in its usual way, you might be able to just type the name of the program
 such as `hello.py`.
 

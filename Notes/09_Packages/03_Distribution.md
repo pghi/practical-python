@@ -6,46 +6,61 @@ At some point you might want to give your code to someone else, possibly just a 
 This section gives the most basic technique of doing that.   For more detailed
 information, you'll need to consult the [Python Packaging User Guide](https://packaging.python.org).
 
-### Creating a setup.py file
+### Creating a pyproject.toml file
 
-Add a `setup.py` file to the top-level of your project directory.
+Add a `pyproject.toml` file to the top-level of your project directory.
+This is the modern standard for configuring Python packages (PEP 621).
+
+```toml
+# pyproject.toml
+[project]
+name = "porty"
+version = "0.0.1"
+description = "Practical Python Code"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+```
+
+*Note: You may see older projects using a `setup.py` file instead.
+The `pyproject.toml` file is the current standard and is preferred
+for new projects.*
+
+### Reading configuration with tomllib
+
+Python 3.11+ includes `tomllib` in the standard library for reading
+TOML files.  You can use it to read your own project configuration:
 
 ```python
-# setup.py
-import setuptools
-
-setuptools.setup(
-    name="porty",
-    version="0.0.1",
-    author="Your Name",
-    author_email="you@example.com",
-    description="Practical Python Code",
-    packages=setuptools.find_packages(),
-)
+>>> import tomllib
+>>> with open('pyproject.toml', 'rb') as f:
+...     config = tomllib.load(f)
+...
+>>> config['project']['name']
+'porty'
+>>> config['project']['version']
+'0.0.1'
+>>>
 ```
-
-### Creating MANIFEST.in
-
-If there are additional files associated with your project, specify them with a `MANIFEST.in` file.
-For example:
-
-```
-# MANIFEST.in
-include *.csv
-```
-
-Put the `MANIFEST.in` file in the same directory as `setup.py`.
 
 ### Creating a source distribution
 
-To create a distribution of your code, use the `setup.py` file.  For example:
+To create a distribution of your code, use the `build` module.  First install it:
 
 ```
-bash % python setup.py sdist
+bash % python -m pip install build
 ```
 
-This will create a `.tar.gz` or `.zip` file in the directory `dist/`.  That file is something
-that you can now give away to others.
+Then build your package:
+
+```
+bash % python -m build
+```
+
+This will create a `.tar.gz` and a `.whl` file in the directory `dist/`.
+These files are something that you can now give away to others.
 
 ### Installing your code
 
@@ -71,9 +86,9 @@ this course.  We've only taken a tiny first step.
 ### Exercise 9.5:  Make a package
 
 Take the `porty-app/` code you created for Exercise 9.3 and see if you
-can recreate the steps described here.  Specifically, add a `setup.py`
-file and a `MANIFEST.in` file to the top-level directory.
-Create a source distribution file by running `python setup.py sdist`.
+can recreate the steps described here.  Specifically, add a `pyproject.toml`
+file to the top-level directory.
+Create a source distribution file by running `python -m build`.
 
 As a final step, see if you can install your package into a Python
 virtual environment.

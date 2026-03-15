@@ -13,7 +13,7 @@ peeking at solution code (see below).
 
 ## Setup and Python Installation
 
-You need nothing more than a basic Python 3.6 installation or newer.
+You need nothing more than a basic Python 3.12 installation or newer.
 There is no dependency on any particular operating system, editor,
 IDE, or extra Python-related tooling.  There are no third-party
 dependencies.

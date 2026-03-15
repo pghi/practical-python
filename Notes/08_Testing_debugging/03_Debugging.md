@@ -45,6 +45,22 @@ However, it's not always easy to read or understand.
 
 *PRO TIP: Paste the whole traceback into Google.*
 
+### Fine-Grained Error Locations
+
+Python 3.11+ shows you the exact subexpression that caused an error,
+not just the line.  For example:
+
+```bash
+Traceback (most recent call last):
+  File "report.py", line 12, in <module>
+    cost = shares * price
+           ~~~~~~ ^ ~~~~~
+TypeError: can't multiply sequence by non-int of type 'str'
+```
+
+The `~` and `^` markers pinpoint exactly which operation failed.
+This is especially useful when a line has multiple operations.
+
 ### Using the REPL
 
 Use the option `-i` to keep Python alive when executing a script.
@@ -92,6 +108,19 @@ def spam(x):
 Decimal('3.4')
 >>>
 ```
+
+A handy shortcut for print-debugging is the f-string `=` specifier.
+It prints both the expression and its value:
+
+```python
+>>> shares = 100
+>>> price = 91.1
+>>> print(f'{shares=} {price=} {shares*price=}')
+shares=100 price=91.1 shares*price=9110.0
+>>>
+```
+
+This saves you from typing out variable names twice.
 
 ### The Python Debugger
 

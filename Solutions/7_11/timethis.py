@@ -1,15 +1,17 @@
 # timethis.py
 
 import time
+import functools
 
 def timethis(func):
+    @functools.wraps(func)
     def wrapper(*args, **kwargs):
         start = time.time()
         try:
             return func(*args,**kwargs)
         finally:
             end = time.time()
-            print("%s.%s : %f" % (func.__module__,func.__name__,end-start))
+            print(f'{func.__module__}.{func.__name__} : {end-start:f}')
     return wrapper
 
 if __name__ == '__main__':

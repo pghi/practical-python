@@ -122,6 +122,45 @@ used is unimportant. The object is always passed as the first
 argument. It is merely Python programming style to call this argument
 `self`.
 
+### A Shortcut: Dataclasses
+
+If your class mainly holds data, Python provides a shortcut using `dataclasses`.
+Instead of writing `__init__` by hand, you declare the attributes and their types:
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Player:
+    x: int
+    y: int
+    health: int = 100
+```
+
+This automatically generates `__init__()`, `__repr__()`, and other
+methods.  It's equivalent to the `Player` class defined above, but
+with less boilerplate.  You can still add methods to a dataclass:
+
+```python
+@dataclass
+class Player:
+    x: int
+    y: int
+    health: int = 100
+
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+    def damage(self, pts):
+        self.health -= pts
+```
+
+Dataclasses are a great starting point.  Later, when you need more
+control (e.g., validation, computed attributes), you can switch to
+writing `__init__` manually.  We'll do exactly that as the course
+progresses.
+
 ### Class Scoping
 
 Classes do not define a scope of names.

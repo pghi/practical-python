@@ -61,14 +61,15 @@ def create_formatter(name):
     '''
     Create an appropriate formatter given an output format name
     '''
-    if name == 'txt':
-        return TextTableFormatter()
-    elif name == 'csv':
-        return CSVTableFormatter()
-    elif name == 'html':
-        return HTMLTableFormatter()
-    else:
-        raise FormatError(f'Unknown table format {name}')
+    match name:
+        case 'txt':
+            return TextTableFormatter()
+        case 'csv':
+            return CSVTableFormatter()
+        case 'html':
+            return HTMLTableFormatter()
+        case _:
+            raise FormatError(f'Unknown table format {name}')
 
 def print_table(objects, columns, formatter):
     '''

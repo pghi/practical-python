@@ -185,6 +185,19 @@ from porty import pcost
 pcost.portfolio_cost('portfolio.csv')
 ```
 
+### Controlling the public API with `__all__`
+
+You can define `__all__` in `__init__.py` to control what gets
+exported when someone writes `from porty import *`.
+
+```python
+# porty/__init__.py
+__all__ = ['stock', 'portfolio', 'report', 'fileparse', 'tableformat']
+```
+
+This is a good practice for documenting the public API of your
+package.  It also prevents internal modules from leaking out.
+
 ### Another solution for scripts
 
 As noted, you now need to use `-m package.module` to

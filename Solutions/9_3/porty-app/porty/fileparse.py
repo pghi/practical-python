@@ -7,7 +7,8 @@ def parse_csv(lines, select=None, types=None, has_headers=True, delimiter=',', s
     '''
     Parse a CSV file into a list of records with type conversion.
     '''
-    assert not (select and not has_headers), 'select requires column headers'
+    if select and not has_headers:
+        raise RuntimeError('select requires column headers')
     rows = csv.reader(lines, delimiter=delimiter)
 
     # Read the file headers (if any)

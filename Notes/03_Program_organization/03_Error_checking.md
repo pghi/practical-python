@@ -199,6 +199,9 @@ except (IOError,LookupError,RuntimeError) as e:
   ...
 ```
 
+*Note: In Python 3.14+, the parentheses around multiple exception types
+are optional.  You can also write `except IOError, LookupError, RuntimeError as e:`.*
+
 ### Catching All Errors
 
 To catch any exception, use `Exception` like this:
@@ -261,6 +264,53 @@ except Exception as e:
 
 This allows you to take action (e.g. logging) and pass the error on to
 the caller.
+
+### Adding Context to Exceptions
+
+Sometimes you catch an exception but want to add extra information
+before reraising it.  Use the `add_note()` method (Python 3.11+).
+
+```python
+try:
+    shares = int(row[1])
+except ValueError as e:
+    e.add_note(f'Row {rowno}: {row}')
+    raise
+```
+
+The note will appear in the traceback, making it easier to debug.
+
+### Exception Groups
+
+If you need to report multiple errors at once, you can use an
+`ExceptionGroup` (Python 3.11+).  For example, when processing
+data where each row might fail independently:
+
+```python
+errors = []
+for rowno, row in enumerate(rows, 1):
+    try:
+        record = convert(row)
+    except ValueError as e:
+        e.add_note(f'Row {rowno}')
+        errors.append(e)
+
+if errors:
+    raise ExceptionGroup('parse errors', errors)
+```
+
+Exception groups are handled with `except*`:
+
+```python
+try:
+    records = parse_csv(lines, types=[str, int, float])
+except* ValueError as eg:
+    for e in eg.exceptions:
+        print(f'Error: {e}')
+```
+
+Each `except*` clause handles a matching subset of the group.
+Multiple `except*` clauses can fire for the same `ExceptionGroup`.
 
 ### Exception Best Practices
 

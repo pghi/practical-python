@@ -170,6 +170,31 @@ To delete a value use the `del` statement.
 >>>
 ```
 
+### Merging dictionaries
+
+You can merge two dictionaries using the `|` operator.
+
+```python
+>>> a = {'name': 'GOOG', 'shares': 100}
+>>> b = {'price': 490.1, 'date': '6/11/2007'}
+>>> combined = a | b
+>>> combined
+{'name': 'GOOG', 'shares': 100, 'price': 490.1, 'date': '6/11/2007'}
+>>>
+```
+
+The original dictionaries are not modified. If there are duplicate keys,
+values from the right-hand dictionary take priority.
+
+You can also update a dictionary in-place using `|=`.
+
+```python
+>>> a |= b
+>>> a
+{'name': 'GOOG', 'shares': 100, 'price': 490.1, 'date': '6/11/2007'}
+>>>
+```
+
 ### Why dictionaries?
 
 Dictionaries are useful when there are *many* different values and those values

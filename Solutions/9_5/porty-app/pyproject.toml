@@ -1,0 +1,12 @@
+[project]
+name = "porty"
+version = "0.0.1"
+description = "Practical Python Code"
+requires-python = ">=3.12"
+
+[project.scripts]
+print-report = "porty.report:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

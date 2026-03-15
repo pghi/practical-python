@@ -1,9 +1,11 @@
 # setup.py
+# Note: This file is kept for backward compatibility.
+# New projects should use pyproject.toml instead.
 
 import setuptools
 
 setuptools.setup(
-    name="porty", 
+    name="porty",
     version="0.0.1",
     author="Your Name",
     author_email="you@example.com",
